@@ -79,7 +79,7 @@ const MainPage = () => {
         {/* === 3. 아우터 배너 섹션 === */}
         <section className="text-center bg-gray-100 py-12">
           <div className="container mx-auto">
-            <h2 className="text-3xl font-bold mb-4">함께 코디하면 좋아요</h2>
+            <h2 className="text-3xl font-bold mb-4">함께 코디시 Style Up</h2>
             <p className="text-gray-600 mb-8">
               심심한 스타일에 변화를 줄 만능 아이템~
             </p>

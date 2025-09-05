@@ -6,15 +6,18 @@ import {
 } from "../utils/numberFormatConvert";
 
 const ProductCard = ({ product, onProductClick }) => {
-  // 원가와 판매가 계산 (데모용으로, 판매가의 약 10%를 더한 값을 원가로 설정)
+  //부모 컴포넌트 product와 onProductClick를 전달 받는 ProductCard 컴포넌트를 정의한다
+
   const originalPrice = getOriginalPrice(product);
   const finalPrice = getFinalPrice(product);
+  // 계산을 하기위한 함수가 utils umberFormatConvert 파일에 지정되어 있고
+  // 이 함수를 originalPrice,finalPrice 컴포넌트에 저장시킴
 
   return (
     // group 클래스로 하위 요소들의 호버 효과를 제어합니다.
     <div
       className="group cursor-pointer"
-      onClick={() => onProductClick(product.id)}
+      onClick={() => onProductClick(product.id)} //
     >
       {/* 1. 이미지 컨테이너: 정사각형 비율(aspect-square)로 수정 */}
       <div className="relative overflow-hidden bg-gray-100 aspect-square ">

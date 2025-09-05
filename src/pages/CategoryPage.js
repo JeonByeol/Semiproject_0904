@@ -12,6 +12,7 @@ const CategoryPage = () => {
   // 페이지 이동을 위한 navigate 함수를 가져옵니다.
   const navigate = useNavigate();
 
+  //현재 메인 카테고리에 속한 서브 카테고리 목록을 동적으로 생성
   const subCategories = [
     ...new Set(
       ALL_PRODUCTS.filter((p) => p.category.main === main).map(

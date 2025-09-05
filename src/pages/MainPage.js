@@ -10,17 +10,20 @@ import ImageSlider from "../components/ImageSlider";
 
 const MainPage = () => {
   const navigate = useNavigate();
+  //useNavigate hook을 이용하여 클릭시 지정한 값으로 이동할 수 있는 navigate 컴퍼넌트 생성
 
-  // 'BEST ITEMS' 섹션에 보여줄 상품들을 선택합니다.
-  // 여기서는 전체 상품 중 앞 12개만 잘라서 보여주겠습니다.
   const bestTopItem = ALL_PRODUCTS.slice(0, 8);
   const StyleBook = ALL_PRODUCTS.slice(32, 44);
   const StyleCody = ALL_PRODUCTS.slice(80, 88);
+  //홈페이지에서 사용하기 위한 정보를 담은 배열이 products파일에 지정이 되어있고
+  //slice를 활용하여 배열에서 지정한 순서에 존재하는 데이터를
+  //각 bestTopItem/StyleBook/StyleCody 컴포넌트에 저장시킴
 
   // 상품 카드를 클릭했을 때 상세 페이지로 이동하는 함수입니다.
   const handleProductClick = (productId) => {
     navigate(`/product/${productId}`);
   };
+
   const authUser = useMemo(() => {
     try {
       return JSON.parse(sessionStorage.getItem("user") || "null");
@@ -31,6 +34,8 @@ const MainPage = () => {
     }
   }, []);
 
+  //useMemo hook을 이용하여 로그인을 시도할시 유저에 대한 정보가 저장되어 있으면 그 데이터를 가지고와서
+  //로그인을 시키고
   return (
     <div className="bg-white">
       <Header />

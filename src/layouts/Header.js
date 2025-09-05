@@ -21,7 +21,7 @@ const Header = () => {
         </div>
 
         <div className="space-x-4">
-          {sessionStorage.getItem("authUser") ? (
+          {sessionStorage.getItem("currentUser") ? (
             <SignedLogin />
           ) : (
             <UnSignedLogin />

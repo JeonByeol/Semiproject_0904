@@ -10,7 +10,6 @@ import {
   getFinalPrice,
   getOriginalPrice,
   toKRW,
-  toNumber,
 } from "../utils/numberFormatConvert";
 
 const ProductDetailPage = () => {

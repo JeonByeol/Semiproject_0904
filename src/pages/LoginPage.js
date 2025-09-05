@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Header from "../layouts/Header";
-import { shopUsers as seedUsers } from "../data/shopUsers";
 
 // 로그인 화면 컴포넌트
 const LoginPage = () => {
@@ -49,16 +48,12 @@ const LoginPage = () => {
 
     // 세션스토리지에 저장된 회원 목록 불러오기
     let users = [];
-    const usersRaw = sessionStorage.getItem("shopUsers");
+    const usersRaw = sessionStorage.getItem("allUsers");
     if (usersRaw) {
       try {
         users = JSON.parse(usersRaw) || [];
       } catch {}
     }
-
-    // 만약 세션에 아무도 없다면, 초기 샘플 데이터(seedUsers) 사용
-    if (users.length === 0) users = seedUsers;
-
     // 입력한 아이디/비밀번호와 일치하는 회원 찾기
     const found = users.find(
       (u) =>

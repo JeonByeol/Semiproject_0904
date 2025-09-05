@@ -107,7 +107,7 @@ function EventListPage() {
                 {/* 카드 본문: 제목/기간/상태/요약/CTA */}
                 <div className="p-4">
                   {/* 제목 클릭 시 상세 이동 */}
-                  <Link to={`/event/${ev.id}`} className="no-underline">
+                  <Link to={`/events/${ev.id}`} className="no-underline">
                     {/**
                      * line-clamp-2: 두 줄 이후 잘라서 말줄임
                      *  - Tailwind line-clamp 플러그인 필요 (없으면 그냥 무시됨)

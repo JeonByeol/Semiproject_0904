@@ -61,9 +61,9 @@ const JoinPage = () => {
     // 4) 기존 사용자 목록(sessionStorage) 불러오기
     let users = [];
     try {
-      const raw = sessionStorage.getItem("shopUsers");
-      users = raw ? JSON.parse(raw) : []; // 기존 값이 있으면 파싱
-      if (!Array.isArray(users)) users = []; // 혹시 배열이 아니면 빈 배열
+      const raw = sessionStorage.getItem("allUsers");
+      users = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(users)) users = [];
     } catch {
       users = [];
     }
@@ -94,7 +94,7 @@ const JoinPage = () => {
 
     // 7) 사용자 목록에 추가 후 세션스토리지에 저장
     const updated = [...users, savedUser];
-    sessionStorage.setItem("shopUsers", JSON.stringify(updated)); // 전체 사용자 목록 저장
+    sessionStorage.setItem("allUsers", JSON.stringify(updated)); // 전체 회원 목록 업데이트
     sessionStorage.setItem("joinTemp", JSON.stringify(savedUser)); // 방금 가입한 사용자만 별도 저장
 
     // 8) 가입 완료 처리

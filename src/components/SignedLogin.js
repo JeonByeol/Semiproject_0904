@@ -6,7 +6,7 @@ const SignedLogin = () => {
 
   const handleLogout = (e) => {
     e.preventDefault(); // Link의 기본 동작 막기
-    sessionStorage.removeItem("authUser"); // 세션에서 유저 정보 제거
+    sessionStorage.removeItem("currentUser"); // 세션에서 유저 정보 제거
     alert("로그아웃 되었습니다.");
     navigate("/"); // 홈으로 이동
   };

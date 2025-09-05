@@ -1,5 +1,6 @@
 import React from "react";
 import { FaInstagram, FaFacebook, FaYoutube } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 // 폰트 크기와 간격을 최종 조정한 푸터 컴포넌트
 const Footer = () => (
@@ -65,13 +66,22 @@ const Footer = () => (
         {/* 👇 아이콘 크기를 text-lg (18px)로 조정했습니다. */}
         <div className="flex space-x-4 mb-4 text-lg">
           <a href="#" className="text-gray-500 hover:text-black">
-            <FaInstagram />
+            <Link to="https://www.instagram.com/" className="text-pink-500 ">
+              <FaInstagram />
+            </Link>
           </a>
           <a href="#" className="text-gray-500 hover:text-black">
-            <FaFacebook />
+            <Link to="https://www.facebook.com/">
+              <FaFacebook />
+            </Link>
           </a>
           <a href="#" className="text-gray-500 hover:text-black">
-            <FaYoutube />
+            <Link
+              to="https://www.youtube.com/?reload=9"
+              className="text-red-500 "
+            >
+              <FaYoutube />
+            </Link>
           </a>
         </div>
         <div className="space-y-2 text-gray-500">
